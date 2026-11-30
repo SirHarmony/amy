@@ -279,7 +279,11 @@ export function Welcome() {
         </h1>
 
         <div className="button-playground" ref={playgroundRef}>
-          <button type="button" className="btn-yes" onClick={handleYes}>
+          <button
+            type="button"
+            className="btn-yes animate-pulse"
+            onClick={handleYes}
+          >
             Yes
           </button>
 
