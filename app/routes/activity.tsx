@@ -119,61 +119,71 @@ export default function ActivityPage() {
       <div className="proposal-glow" aria-hidden />
 
       <div className="activity-card">
-        <div className="activity-card-icons" aria-hidden>
-          <span>🍿</span>
-          <span>🍝</span>
-          <span>🌸</span>
-        </div>
+        <p className="activity-eyebrow">Admit two · No. 001</p>
 
         <h1 className="activity-card-title">What would you like to do?</h1>
 
-        <div
-          className="activity-grid"
-          role="listbox"
-          aria-label="Date activities"
-        >
-          {ACTIVITIES.map((activity) => {
+        <fieldset className="activity-grid">
+          <legend className="activity-legend">Date activities</legend>
+
+          {ACTIVITIES.map((activity, index) => {
             const isSelected = selectedId === activity.id;
+            const isWriting = isSelected && activity.id === "custom";
+
             return (
-              <button
+              <div
                 key={activity.id}
-                type="button"
-                role="option"
-                aria-selected={isSelected}
-                className={`activity-option${isSelected ? " is-selected" : ""}`}
-                onClick={() => {
-                  setSelectedId(activity.id);
-                  setLockedLabel(null);
-                }}
+                className={`activity-option${isSelected ? " is-selected" : ""}${isWriting ? " is-writing" : ""}`}
+                style={{ ["--i" as string]: index }}
               >
-                <span>
-                  {activity.label} {activity.emoji}
-                </span>
-              </button>
+                <label className="activity-option-face">
+                  <input
+                    type="radio"
+                    name="activity"
+                    value={activity.id}
+                    className="activity-radio"
+                    checked={isSelected}
+                    onChange={() => {
+                      setSelectedId(activity.id);
+                      setLockedLabel(null);
+                    }}
+                    onClick={() => setLockedLabel(null)}
+                  />
+                  <span className="activity-ticket-number" aria-hidden>
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="activity-ticket-name">{activity.label}</span>
+                  <span className="activity-seal" aria-hidden>
+                    ♥
+                  </span>
+                </label>
+
+                {isWriting && (
+                  <label className="activity-custom">
+                    <span className="activity-custom-label">
+                      What&apos;s the plan?
+                    </span>
+                    <input
+                      type="text"
+                      className="activity-custom-input"
+                      placeholder="e.g. sunset walk + ice cream"
+                      value={customIdea}
+                      onChange={(event) => {
+                        setCustomIdea(event.target.value);
+                        setLockedLabel(null);
+                      }}
+                      maxLength={80}
+                    />
+                  </label>
+                )}
+              </div>
             );
           })}
-        </div>
-
-        {selectedId === "custom" && (
-          <label className="activity-custom">
-            <span className="activity-custom-label">What&apos;s the plan?</span>
-            <input
-              type="text"
-              className="activity-custom-input"
-              placeholder="e.g. sunset walk + ice cream"
-              value={customIdea}
-              onChange={(event) => {
-                setCustomIdea(event.target.value);
-                setLockedLabel(null);
-              }}
-              maxLength={80}
-            />
-          </label>
-        )}
+        </fieldset>
 
         <button
           type="button"
-          className="btn-yes btn-continue activity-lock-btn"
+          className="activity-lock-btn"
           onClick={handleLockIn}
           disabled={!canLock || isSubmitting}
         >
@@ -186,21 +196,24 @@ export default function ActivityPage() {
             role="status"
             aria-live="polite"
           >
-            <p>
-              Perfect. It is a date:{" "}
-              <strong>
-                {lockedLabel}
-                {selectedDate ? ` on ${selectedDate}` : ""}
-              </strong>
-            </p>
-            {submitError && (
-              <p className="activity-send-note activity-send-error">
-                {submitError}
+            <div className="activity-pass">
+              <div className="activity-pass-main">
+                <p>
+                  Perfect. It is a date:{" "}
+                  <strong>
+                    {lockedLabel}
+                    {selectedDate ? ` on ${selectedDate}` : ""}
+                  </strong>
+                </p>
+                {submitError && (
+                  <p className="activity-send-note activity-send-error">
+                    {submitError}
+                  </p>
+                )}
+              </div>
+              <p className="activity-pass-stub" aria-hidden>
+                Admit two ♥
               </p>
-            )}
-            <div className="activity-confirmation-hearts" aria-hidden>
-              <span>♥</span>
-              <span>♥</span>
             </div>
           </div>
         )}
