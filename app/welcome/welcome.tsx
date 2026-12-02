@@ -238,8 +238,13 @@ export function Welcome() {
         <p className="proposal-subtitle">I&apos;ve been wanting to ask…</p>
         <p className="proposal-subtitle">
           I have liked you a good one for a while now. When I call you 'Amazing
-          Amy', it is a testament to the kind of person you are in my view. And
-          I think many of our values align. <br />
+          Amy', it is a testament to the kind of person you are in my view.
+          You're kind, intelligent, a great listener, and you have a unique view
+          of the world, evidenced by the quality of your conversations and
+          questions. I love your passion for ministry and the things that
+          glorify God. I tend to think many of our values align. Oh, and also,
+          you are very pretty and attractive... whoa!
+          <br />
           <br />I would love to have the chance to get to know you better. I
           have missed the chance to let you know how I felt before, and I do not
           want to waste the opportunity to know if you perhaps would feel the
