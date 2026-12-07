@@ -234,9 +234,20 @@ export function Welcome() {
 
       <div className="proposal-content">
         <p className="proposal-brand">Amazing Amy</p>
-
-        <p className="proposal-subtitle">I&apos;ve been wanting to ask…</p>
         <p className="proposal-subtitle">
+          Thank you for your response! As painfully as I have accepted it, I
+          respect your decision, and the maturity of your approach. I am leaving
+          this here for some time, just in case, for whatever reason, the Lord
+          leads you back here. If this is still here when and if you return,
+          just know that my heart is still here too. But you don't have to take
+          any action.
+          <br /> <br />
+          If you ever organically change your mind, at least within a reasonable
+          timeframe of say a month or two, you know exactly how to find me.
+        </p>
+
+        {/* <p className="proposal-subtitle">I&apos;ve been wanting to ask…</p> */}
+        {/* <p className="proposal-subtitle">
           I have liked you a good one for a while now. When I call you 'Amazing
           Amy', it is a testament to the kind of person you are in my view.
           You're kind, intelligent, a great listener, and you have a unique view
@@ -275,15 +286,15 @@ export function Welcome() {
           <br />I look forward to your response.
           <br />
           So here goes the question...
-        </p>
+        </p> */}
 
         <h1 className="proposal-title pt-12">
-          Will you go
+          God bless you!
           <br />
-          out on a date with me?
+          {/* out on a date with me? */}
         </h1>
 
-        <div className="button-playground" ref={playgroundRef}>
+        {/* <div className="button-playground" ref={playgroundRef}>
           <button
             type="button"
             className="btn-yes animate-pulse"
@@ -312,10 +323,10 @@ export function Welcome() {
           >
             No
           </button>
-        </div>
+        </div> */}
 
         <p className="proposal-hint">
-          Tip: the little one gets shy when you get close.
+          Tip: The goal is to glorify God, align with His will, and make heaven.
         </p>
       </div>
     </main>
